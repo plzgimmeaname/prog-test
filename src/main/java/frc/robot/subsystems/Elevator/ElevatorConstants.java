@@ -8,10 +8,10 @@ import edu.wpi.first.math.system.plant.DCMotor;
 
 /** Add your docs here. */
 public class ElevatorConstants {
-    public static double kP = 0.0;
-    public static double kI = 0.0;
-    public static double kD = 0.0;
-    public static double kG = 0.0;
+    public static double kP = 50.0;
+    public static double kI = 2.09;
+    public static double kD = 1.0;
+    public static double kG = 0.5;
     public static double kS = 0.0;
     public static double kV = 0.0;
     public static double kA = 0.0;

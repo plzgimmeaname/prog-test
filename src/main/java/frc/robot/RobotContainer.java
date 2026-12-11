@@ -23,7 +23,7 @@ public class RobotContainer {
 
   // Replace with CommandPS4Controller or CommandJoystick if needed
   private final CommandXboxController controller =
-      new CommandXboxController(1);
+      new CommandXboxController(0);
 
   /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
@@ -34,7 +34,8 @@ public class RobotContainer {
 
     private void configureBindings() {
       if (RobotBase.isSimulation()) {
-      controller.a().onTrue(elevator.setPosition(5.5));
+      controller.a().onTrue(elevator.setPosition(0.8));
+      controller.b().onTrue(elevator.setPosition(0.0));
     }}
 
     public Command getAutonomousCommand() {
