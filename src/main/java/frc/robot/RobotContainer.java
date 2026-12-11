@@ -4,17 +4,42 @@
 
 package frc.robot;
 
-import edu.wpi.first.wpilibj2.command.Command;
-import edu.wpi.first.wpilibj2.command.Commands;
 
+import edu.wpi.first.wpilibj2.command.Command;
+import edu.wpi.first.wpilibj.RobotBase;
+import edu.wpi.first.wpilibj2.command.button.CommandXboxController;
+import frc.robot.subsystems.Elevator.Elevator;
+import frc.robot.subsystems.Elevator.ElevatorIOSim;
+
+/**
+ * This class is where the bulk of the robot should be declared. Since Command-based is a
+ * "declarative" paradigm, very little robot logic should actually be handled in the {@link Robot}
+ * periodic methods (other than the scheduler calls). Instead, the structure of the robot (including
+ * subsystems, commands, and trigger mappings) should be declared here.
+ */
 public class RobotContainer {
+  // The robot's subsystems and commands are defined here...
+  private final Elevator elevator = new Elevator(new ElevatorIOSim());
+
+  // Replace with CommandPS4Controller or CommandJoystick if needed
+  private final CommandXboxController controller =
+      new CommandXboxController(1);
+
+  /** The container for the robot. Contains subsystems, OI devices, and commands. */
   public RobotContainer() {
+    // This tuning setup controls the simulated flywheel only.
+    // Configure the trigger bindings
     configureBindings();
   }
 
-  private void configureBindings() {}
+    private void configureBindings() {
+      if (RobotBase.isSimulation()) {
+      controller.a().onTrue(elevator.setPosition(5.5));
+    }}
 
-  public Command getAutonomousCommand() {
-    return Commands.print("No autonomous command configured");
-  }
+    public Command getAutonomousCommand() {
+        // TODO Auto-generated method stub
+        throw new UnsupportedOperationException("Unimplemented method 'getAutonomousCommand'");
+    }
+
 }
